@@ -1,46 +1,34 @@
-# Astro Starter Kit: Basics
+# ⚡ Práctica con Astro.js + Riot ddragon API
 
-```sh
-pnpm create astro@latest -- --template basics
-```
+Este proyecto es una práctica de **Astro.js** que consume la API pública **ddragon de Riot Games** para visualizar campeones de *League of Legends* con características modernas de frontend:
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- Paginación dinámica
+- Filtros interactivos
+- Scripts inline para dinamismo
+- Creación dinámica de páginas
+- Animaciones con **View Transitions**
+- Estilos con **Tailwind CSS**
+- Deploy en **HTML estático 100%**
 
-## 🚀 Project Structure
+---
 
-Inside of your Astro project, you'll see the following folders and files:
+## 🚀 Tecnologías utilizadas
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+- [Astro.js](https://astro.build/) → Framework moderno para generar sitios estáticos y dinámicos.
+- [Tailwind CSS](https://tailwindcss.com/) → Utilizado para estilos responsivos y pruebas de diseño.
+- [Riot ddragon API](https://developer.riotgames.com/docs/lol) → Fuente de datos de campeones, imágenes y descripciones.
+- **View Transitions API** → Animaciones fluidas entre páginas.
+- **HTML estático** → Deploy final sin necesidad de servidor backend.
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+---
 
-## 🧞 Commands
+## 📂 Funcionalidades principales
 
-All commands are run from the root of the project, from a terminal:
+- **Listado de campeones** con tarjetas visuales.
+- **Paginación dinámica** para navegar entre resultados.
+- **Filtros** por nombre, rol u otras características.
+- **Scripts inline** para mejorar la interacción sin dependencias externas.
+- **Generación dinámica de páginas** (`getStaticPaths`) para cada campeón.
+- **Animaciones con View Transitions** al cambiar de vista.
+- **Diseño responsive** probado en móvil y desktop con Tailwind.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
