@@ -1,0 +1,35 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import '@/styles/global.css'
+
+const { title, imageog, name } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/jpeg" href="/ICON.jpg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+
+		<meta name="description" content="Ejercicio de astro con la api de riot lol">
+		<meta property="og:image" content={imageog}>
+		<meta property="og:title" content={name}>
+	</head>
+	<body class="bg-blue-950 text-white w-full h-full">
+		<slot />
+		<ClientRouter />
+	</body>
+	
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		width: 100%;
+		height: 100%;
+	}
+</style>

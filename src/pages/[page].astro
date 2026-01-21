@@ -1,0 +1,80 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Card from '@/components/Card.astro';
+import Header from "@/components/Header.astro";
+
+import type { GetStaticPaths } from "astro";
+
+interface Champion {
+	id: string;
+	img: string;
+	key: string;
+	title: string;
+	blurb: string;
+}
+
+export const getStaticPaths = (async ({ paginate }) => {
+    
+    const response = await fetch('https://ddragon.leagueoflegends.com/cdn/14.21.1/data/es_MX/champion.json');
+    const json = await response.json();
+    const champions: Champion[] = Object.values(json.data);
+
+    return paginate(champions, {pageSize: 12});
+}) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+---
+<Layout title="01-LOL Paginacion">
+
+	<div class="max-w-2xl mx-auto mb-12 px-4 mt-8">
+		<Header title='Campeones' secondary='League of Legends'/>
+	</div>
+
+    <div class="max-w-4xl mx-auto p-4">
+        <a href="/" class="inline-flex items-center text-blue-400 hover:text-blue-200 group">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            Ver con Filtro
+        </a>
+    </div>
+	
+	<section class="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6 px-4 sm:px-8 md:px-16 py-6 max-w-7xl mx-auto">
+		{page.data.map((champion) => (
+			<div class="champion-card" data-name={champion.id}>
+				<Card 	
+					name={champion.id} 
+					img={`https://ddragon.leagueoflegends.com/cdn/14.21.1/img/champion/${champion.id}.png`}
+					key={champion.key}
+					title={champion.title}
+					blurb={champion.blurb}
+				/>
+			</div>
+		))}
+	</section>
+
+    <section class="w-full flex justify-center gap-4 py-4">
+		{
+			page.url.prev && (
+				<a 
+					href={page.url.prev}
+					class="px-6 py-3 rounded-xl font-semibold border bg-slate-800 text-blue-300 border-blue-700/50 hover:scale-105 hover:text-white"
+				>
+					Anterior
+				</a>
+			)
+		}
+
+		{
+			page.url.next && (
+				<a 
+					href={page.url.next}
+					class="px-6 py-3 rounded-xl font-semibold border bg-slate-800 text-blue-300 border-blue-700/50 hover:bg-blue-600 hover:text-white"
+				>
+					Siguiente
+				</a>
+			)
+		}
+    </section>
+
+</Layout>
